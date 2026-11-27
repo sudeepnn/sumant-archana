@@ -1,0 +1,1422 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: Montserrat, system-ui, sans-serif;
+  color: #4d3034;
+  background: #f8eeee;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 0;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+}
+
+.serif {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+/* Opening book */
+
+.opening-screen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  z-index: 50;
+  overflow: hidden;
+}
+
+.book-wrap {
+  width: min(76vw, 330px);
+  aspect-ratio: 3 / 4.2;
+  position: relative;
+  perspective: 1200px;
+  filter: drop-shadow(0 24px 20px #48132230);
+  cursor: pointer;
+  outline: none;
+}
+
+.book-wrap:focus-visible {
+  outline: 2px solid #c6a15b;
+  outline-offset: 8px;
+}
+
+.book {
+  position: absolute;
+  inset: 0;
+  border: 3px solid #c6a15b;
+  border-radius: 7px 15px 15px 7px;
+
+  background: linear-gradient(
+    110deg,
+    #45111e,
+    #6e1f2f 40%,
+    #7c2b3b 70%,
+    #511625
+  );
+
+  box-shadow:
+    inset 8px 0 12px #24081055,
+    inset -4px 0 3px #d4af6655;
+
+  transform-style: preserve-3d;
+  transform-origin: left;
+
+  transition:
+    transform 0.85s cubic-bezier(.2, .7, .1, 1);
+}
+
+.book::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #d9b96d;
+  border-radius: 3px 9px 9px 3px;
+}
+
+.book::after {
+  content: "";
+  position: absolute;
+  right: -12px;
+  top: 5px;
+  bottom: 5px;
+  width: 13px;
+
+  background: repeating-linear-gradient(
+    90deg,
+    #fff4df 0 2px,
+    #d9c5a7 2px 3px
+  );
+
+  border-radius: 0 5px 5px 0;
+}
+
+.book-open {
+  transform: rotateY(-145deg);
+}
+
+.book-spine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+
+  background: linear-gradient(
+    90deg,
+    #2a0911,
+    #8e3b49,
+    #4d101e
+  );
+
+  z-index: 2;
+}
+
+.book-cover {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  color: #f0d99a;
+  backface-visibility: hidden;
+}
+
+.om {
+  width: 68px;
+  height: 68px;
+
+  border: 1px solid #c6a15b;
+  border-radius: 50%;
+
+  display: grid;
+  place-items: center;
+
+  color: #c6a15b;
+  font-size: 2rem;
+
+  box-shadow: 0 0 0 5px #c6a15b16;
+}
+
+.cover-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.5rem;
+  letter-spacing: .06em;
+  margin-top: 15px;
+}
+
+/* Hero */
+
+.hero {
+  background: #fffaf2;
+}
+
+.hero-wash {
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    #fffaf2,
+    #f5e5e4 90%
+  );
+}
+
+.arch {
+  position: absolute;
+  inset: 6% 6% 5%;
+
+  border: 1px solid #c6a15b;
+
+  border-radius:
+    48% 48% 0 0 /
+    28% 28% 0 0;
+
+  pointer-events: none;
+}
+
+.eyebrow {
+  font-size: .66rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: #c6a15b;
+  font-weight: 600;
+}
+
+.names {
+  font-size: clamp(2.5rem, 10vw, 4rem);
+  line-height: 1.08;
+  font-weight: 500;
+  color: #6e1f2f;
+}
+
+.amp {
+  font-size: 1.7rem;
+  color: #c6a15b;
+  margin: .45rem 0;
+}
+
+.down {
+  border: 1px solid #c6a15b88;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  color: #c6a15b;
+  text-decoration: none;
+  animation: bob 1.6s infinite;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+/* Section headings */
+
+.page {
+  position: relative;
+}
+
+.section-title {
+  text-align: center;
+  color: #6e1f2f;
+  font-size: clamp(2rem, 8vw, 2.8rem);
+  font-weight: 500;
+  margin: 10px 0;
+}
+
+.section-sub {
+  text-align: center;
+  font-size: .72rem;
+  color: #9a7b7e;
+  margin: 0 auto 28px;
+}
+
+
+
+/* Festival cards */
+
+.event-card {
+  border: 1px solid #d8bc7d;
+  border-radius: 180px 180px 14px 14px;
+
+  background: #fff9f0;
+  padding: 14px;
+
+  box-shadow: 0 15px 30px #6e1f2f14;
+
+  transition: transform .2s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-4px);
+}
+
+.scene {
+  height: 205px;
+
+  border-radius: 170px 170px 8px 8px;
+
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.scene span {
+  font-size: 5rem;
+  filter: drop-shadow(0 8px 8px #6e1f2f18);
+}
+
+/* Photo gallery */
+
+.photo-row {
+  display: flex;
+  gap: 16px;
+
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+
+  padding: 8px 2px 20px;
+}
+
+.photo-card {
+  flex: 0 0 min(78vw, 330px);
+  scroll-snap-align: center;
+
+  background: white;
+  border: 1px solid #d8bc7d;
+  padding: 9px;
+
+  box-shadow: 0 14px 25px #6e1f2f14;
+
+  transform: rotate(-1deg);
+}
+
+.photo-card.tilt-right {
+  transform: rotate(1.5deg);
+}
+
+.photo-card img {
+  width: 100%;
+  height: 390px;
+
+  object-fit: cover;
+  display: block;
+
+  background: #f0e0dc;
+}
+
+.photo-card figcaption {
+  text-align: center;
+
+  font: italic 1.1rem "Playfair Display", serif;
+  color: #6e1f2f;
+
+  margin: 14px 5px 10px;
+}
+
+/* Wedding and venue */
+
+.wine-card {
+  border: 1px solid #c6a15b;
+  outline: 1px solid #c6a15b55;
+  outline-offset: 7px;
+
+  padding: 45px 25px;
+
+  background: linear-gradient(
+    145deg,
+    #6e1f2f,
+    #40101b
+  );
+}
+
+.map-art {
+  height: 210px;
+
+  display: grid;
+  place-items: center;
+
+  background-color: #e8eee2;
+
+  background-image:
+    linear-gradient(
+      25deg,
+      transparent 47%,
+      #fffaf2 48% 52%,
+      transparent 53%
+    ),
+    linear-gradient(
+      110deg,
+      transparent 42%,
+      #fffaf2 43% 47%,
+      transparent 48%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 35px,
+      #cbd9c4 36px 38px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 42px,
+      #cbd9c4 43px 45px
+    );
+}
+
+.map-art span {
+  font-size: 2rem;
+}
+
+.btn {
+  border: 1px solid #c6a15b;
+  background: #6e1f2f;
+  color: #fff8ee;
+
+  padding: 12px 18px;
+  border-radius: 999px;
+
+  font-size: .72rem;
+  letter-spacing: .06em;
+  font-weight: 600;
+
+  text-decoration: none;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+/* 3D book opening */
+.book-wrap {
+  perspective: 1800px;
+  transform-style: preserve-3d;
+}
+
+.book {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.book-cover {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+/* Smooth reveal when a page enters the viewport */
+.page {
+  will-change: opacity, transform;
+}
+
+/* Keep animations comfortable on devices that request reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* ---------- Wedding atmosphere ---------- */
+
+.page,
+.opening-screen {
+  position: relative;
+  isolation: isolate;
+}
+
+.wedding-decor {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.wedding-decor > * {
+  pointer-events: none;
+}
+
+.wedding-decor-ceremony {
+  opacity: 0.55;
+}
+
+/* Falling petals */
+.falling-petal {
+  position: absolute;
+  top: -12%;
+  display: block;
+  opacity: 0;
+  filter: drop-shadow(0 3px 3px rgb(80 30 30 / 12%));
+  animation-name: petal-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -5vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.85;
+  }
+
+  50% {
+    transform: translate3d(45px, 50vh, 0) rotate(190deg);
+    opacity: 0.8;
+  }
+
+  90% {
+    opacity: 0.65;
+  }
+
+  100% {
+    transform: translate3d(-30px, 112vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Delicate ornamental corners */
+.wedding-corner {
+  position: absolute;
+  z-index: 2;
+  top: 18px;
+  color: #c6a15b;
+  font-family: Georgia, serif;
+  font-size: clamp(42px, 8vw, 76px);
+  line-height: 1;
+  opacity: 0.45;
+  pointer-events: none;
+  text-shadow: 0 2px 8px rgb(120 70 40 / 10%);
+}
+
+.wedding-corner-left {
+  left: 12px;
+  transform: rotate(-35deg);
+}
+
+.wedding-corner-right {
+  right: 12px;
+  transform: scaleX(-1) rotate(-35deg);
+}
+
+/* Keep page content above the decorative layer */
+.page > *:not(.wedding-decor):not(.wedding-corner) {
+  position: relative;
+  z-index: 2;
+}
+
+/* Soft gold frame */
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgb(198 161 91 / 22%);
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Ceremony glow */
+.wedding-decor-ceremony::after {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  left: 50%;
+  bottom: -140px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(255 190 75 / 22%) 0%,
+    rgb(255 190 75 / 8%) 40%,
+    transparent 72%
+  );
+  animation: diya-glow 4s ease-in-out infinite alternate;
+}
+
+@keyframes diya-glow {
+  from {
+    opacity: 0.45;
+    transform: translateX(-50%) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.12);
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .falling-petal,
+  .wedding-decor-ceremony::after {
+    animation: none !important;
+  }
+}
+/* Fixed wedding lights across the top of the whole invitation */
+.hanging-lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 66px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.hanging-light {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 66px;
+}
+
+.light-string {
+  display: block;
+  width: 2px;
+  height: 47px;
+  background: linear-gradient(
+    to right,
+    #b8873c,
+    #f6d98b,
+    #c09246
+  );
+  box-shadow: 0 0 3px rgb(198 161 91 / 25%);
+}
+
+.light-bulb {
+  position: absolute;
+  top: 47px;
+  width: 23px;
+  height: 23px;
+  border: 1px solid #c99b4d;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 38% 32%,
+    #fff0b4 0 12%,
+    #f3c45f 14% 58%,
+    #c28b3c 100%
+  );
+  box-shadow:
+    0 2px 0 #a97835,
+    0 3px 8px rgb(132 82 28 / 18%);
+}
+
+/* Smaller lights on narrow screens */
+@media (max-width: 600px) {
+  .hanging-lights {
+    height: 54px;
+  }
+
+  .hanging-light {
+    height: 54px;
+  }
+
+  .light-string {
+    height: 38px;
+  }
+
+  .light-bulb {
+    top: 38px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* ========================================
+   SAVE THE DATE - ANIMATED WEDDING SCROLL
+======================================== */
+
+.scroll-stage {
+  position: relative;
+  width: min(100%, 360px);
+  height: auto;
+  margin: 32px auto 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Golden top roller */
+.scroll-rod {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: 20px;
+  z-index: 3;
+
+  background: linear-gradient(
+    to bottom,
+    #f8dfa1,
+    #b98a39 55%,
+    #e8c578
+  );
+
+  box-shadow: 0 4px 12px #78501430;
+}
+
+/* Initially closed parchment */
+.scroll-paper {
+  position: relative;
+  inset: auto;
+  width: 92%;
+  height: auto;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+
+  background: linear-gradient(
+    135deg,
+    #fffaf0,
+    #fff3d9
+  );
+
+  border-left: 1px solid #c6a15b;
+  border-right: 1px solid #c6a15b;
+
+  transition:
+    max-height 0.8s cubic-bezier(.22, 1, .36, 1),
+    opacity 0.3s ease;
+
+  box-shadow: 0 8px 20px #6e1f2f12;
+}
+
+/* Reveal parchment */
+.scroll-stage.scroll-revealed .scroll-paper {
+  max-height: 240px;
+  opacity: 1;
+}
+
+/* Wedding date content */
+.scroll-copy {
+  padding: 28px 12px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(-12px);
+
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+.scroll-revealed .scroll-copy {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.25s;
+}
+
+/* Bottom golden roller */
+.scroll-paper::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 9px;
+  border-radius: 0 0 8px 8px;
+
+  background: linear-gradient(
+    #f7e4b2,
+    #b98a39,
+    #e8c578
+  );
+}
+
+/* Centered tassel */
+.tassel {
+  position: relative;
+  inset: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  align-self: center;
+
+  width: 56px;
+  height: 82px;
+  padding: 0;
+  margin: 0 auto;
+
+  border: none;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+  pointer-events: auto;
+  z-index: 10;
+}
+
+.tassel:active {
+  cursor: grabbing;
+}
+
+.tassel:focus-visible {
+  outline: 2px solid #c6a15b;
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+/* Reset previous styles */
+.tassel::before,
+.tassel::after {
+  content: none;
+}
+
+.tassel span {
+  position: relative;
+  inset: auto;
+  display: block;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+/* Hanging golden string */
+.tassel-cord {
+  width: 3px;
+  height: 34px;
+  border-radius: 2px;
+
+  background: linear-gradient(
+    90deg,
+    #b18436,
+    #f5d889,
+    #b18436
+  );
+}
+
+/* Tassel knot */
+.tassel-knot {
+  width: 12px;
+  height: 10px;
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    #f8dfa1,
+    #b18436
+  );
+}
+
+/* Golden threads */
+.tassel-thread {
+  width: 26px;
+  height: 30px;
+  margin-top: -2px;
+
+  clip-path: polygon(
+    25% 0,
+    75% 0,
+    100% 100%,
+    0 100%
+  );
+
+  background: repeating-linear-gradient(
+    90deg,
+    #b78b3b 0px,
+    #e9c775 2px,
+    #f8dfa1 3px,
+    #c69b4b 4px
+  );
+
+  transform-origin: top center;
+}
+
+/* Swing before interaction */
+.scroll-stage:not(.scroll-revealed) .tassel-thread {
+  animation: tassel-swing 2.5s ease-in-out infinite;
+}
+
+@keyframes tassel-swing {
+  0%, 100% {
+    transform: rotate(-5deg);
+  }
+
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tassel-thread {
+    animation: none !important;
+  }
+}
+
+/* ======================================
+   WEDDING LEAVES AND ROSE PETAL SHOWER
+====================================== */
+
+.wedding-shower-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.wedding-shower-leaf,
+.wedding-shower-petal {
+  position: absolute;
+  display: block;
+  top: -50px;
+  opacity: 0;
+  pointer-events: none;
+
+  animation-name: wedding-shower-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+
+  will-change: transform, opacity;
+}
+
+/* Green mango leaves */
+.wedding-shower-leaf {
+  border-radius: 90% 0 90% 0;
+
+  background: linear-gradient(
+    135deg,
+    #b8ce86,
+    #729b48 45%,
+    #315b29
+  );
+
+  box-shadow: 1px 2px 4px #315b2925;
+}
+
+/* Leaf center vein */
+.wedding-shower-leaf::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 8%;
+  height: 84%;
+  width: 1px;
+
+  background: #d9e8b8;
+  transform: rotate(25deg);
+  opacity: 0.7;
+}
+
+/* Pink rose petals */
+.wedding-shower-petal {
+  border-radius: 75% 15% 75% 25%;
+
+  background: linear-gradient(
+    135deg,
+    #f7ccd5,
+    #d98b9e 50%,
+    #b95d78
+  );
+
+  box-shadow: 1px 2px 4px #b95d7820;
+}
+
+/* Natural falling and rotating animation */
+@keyframes wedding-shower-fall {
+  0% {
+    transform: translate3d(0, 0, 0)
+      rotate(0deg);
+    opacity: 0;
+  }
+
+  8% {
+    opacity: 0.95;
+  }
+
+  25% {
+    transform: translate3d(
+      var(--drift), 25vh, 0
+    ) rotate(100deg);
+  }
+
+  50% {
+    transform: translate3d(
+      0, 55vh, 0
+    ) rotate(210deg);
+    opacity: 0.9;
+  }
+
+  75% {
+    transform: translate3d(
+      var(--drift), 85vh, 0
+    ) rotate(300deg);
+  }
+
+  90% {
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: translate3d(
+      0, calc(100vh + 100px), 0
+    ) rotate(420deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wedding-shower-overlay {
+    display: none;
+  }
+}
+
+/* =========================================
+   OUR STORY - POLAROID PHOTO CAROUSEL
+========================================= */
+
+.story-section {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 16px 60px;
+  overflow: hidden;
+  background: #fcf7ef;
+}
+
+.story-container {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  z-index: 2;
+}
+
+/* Carousel */
+.story-swiper {
+  width: 100%;
+  padding: 20px 12px 48px !important;
+  overflow: hidden;
+}
+
+.story-swiper .swiper-slide {
+  height: auto;
+  display: flex;
+  align-items: center;
+  padding: 8px 0 15px;
+}
+
+/* Polaroid frame */
+.story-polaroid {
+  width: 100%;
+  margin: 0;
+  padding: 9px 9px 0;
+  background: #ffffff;
+  border: 1px solid #d6b675;
+
+  box-shadow:
+    0 12px 28px rgba(110, 31, 47, 0.06);
+
+  transform: rotate(-1.3deg);
+  transition: transform 0.5s ease;
+}
+
+/* Alternate photo rotation */
+.story-swiper .swiper-slide:nth-child(even)
+.story-polaroid {
+  transform: rotate(1.3deg);
+}
+
+.story-swiper .swiper-slide-active
+.story-polaroid {
+  transform: rotate(-1deg);
+}
+
+/* Portrait image area */
+.story-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.6;
+  overflow: hidden;
+  background: #f0e0dc;
+}
+
+/* Actual photograph */
+.story-photo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 2;
+}
+
+/* Placeholder if photo is unavailable */
+.story-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #ae7c76;
+}
+
+.story-placeholder p {
+  font-family: Georgia, serif;
+  font-size: 22px;
+}
+
+.story-placeholder span {
+  margin-top: 12px;
+  font-size: 11px;
+}
+
+/* Romantic caption */
+.story-caption {
+  min-height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 5px;
+
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(18px, 4vw, 24px);
+  line-height: 1.3;
+  text-align: center;
+  color: #781d30;
+}
+
+/* Pagination dots */
+.story-swiper .swiper-pagination {
+  bottom: 8px !important;
+}
+
+.story-swiper .swiper-pagination-bullet {
+  width: 7px;
+  height: 7px;
+  background: #b98c8e;
+  opacity: 0.5;
+  transition: all 0.3s ease;
+}
+
+.story-swiper .swiper-pagination-bullet-active {
+  background: #c6a15b;
+  opacity: 1;
+  transform: scale(1.4);
+}
+
+/* Swipe instruction */
+.story-swipe-hint {
+  margin-top: 12px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #ad8c72;
+  text-align: center;
+}
+
+/* Mobile optimization */
+@media (max-width: 480px) {
+  .story-section {
+    padding: 90px 12px 45px;
+  }
+
+  .story-swiper {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+
+  .story-polaroid {
+    padding: 8px 8px 0;
+  }
+
+  .story-caption {
+    min-height: 55px;
+    font-size: 18px;
+  }
+}
+
+/* =====================================
+   WEDDING COUNTDOWN TIMER
+===================================== */
+
+.wedding-countdown {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  margin: 24px auto 0;
+  text-align: center;
+}
+
+.countdown-ornament {
+  color: #c6a15b;
+  font-size: 16px;
+  letter-spacing: 4px;
+  margin-bottom: 18px;
+}
+
+.countdown-heading {
+  color: #a48756;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* Individual timer card */
+.countdown-card {
+  position: relative;
+  overflow: hidden;
+  padding: 14px 5px;
+  border: 1px solid #d6b675;
+  border-radius: 8px;
+
+  background: linear-gradient(
+    145deg,
+    #fffdf7,
+    #fff2df
+  );
+
+  box-shadow:
+    0 5px 15px rgba(110, 31, 47, 0.06),
+    inset 0 0 12px rgba(198, 161, 91, 0.06);
+}
+
+/* Animated numbers */
+.countdown-number {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 48px;
+  overflow: hidden;
+
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(28px, 7vw, 42px);
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: #781d30;
+}
+
+.countdown-number span {
+  grid-area: 1 / 1;
+  display: block;
+}
+
+.countdown-label {
+  display: block;
+  margin-top: 7px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #a48756;
+}
+
+.countdown-message {
+  margin-top: 20px;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  font-style: italic;
+  color: #98777a;
+}
+
+.countdown-completed {
+  font-family: Georgia, serif;
+  font-size: 26px;
+  color: #781d30;
+}
+
+/* Mobile responsive */
+@media (max-width: 480px) {
+  .wedding-countdown {
+    max-width: 340px;
+    margin-top: 18px;
+  }
+
+  .countdown-grid {
+    gap: 7px;
+  }
+
+  .countdown-card {
+    padding: 10px 4px;
+  }
+
+  .countdown-number {
+    height: 38px;
+  }
+
+  .countdown-label {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .countdown-message {
+    font-size: 12px;
+  }
+}
+/* Mobile section spacing optimization */
+
+@media (max-width: 640px) {
+  main .page {
+    min-height: auto;
+    padding: 65px 18px;
+  }
+
+  main #firstPage {
+    min-height: 100svh;
+    padding: 85px 20px 45px;
+  }
+
+  main #saveDate {
+    padding: 65px 18px;
+  }
+
+  main #festivities {
+    padding: 55px 18px;
+  }
+
+  main #story {
+    min-height: auto;
+    padding: 55px 12px 35px;
+  }
+
+  main #wedding,
+  main #location,
+  main #closing {
+    min-height: auto;
+    padding: 65px 18px;
+  }
+
+  .section-title {
+    font-size: clamp(32px, 9vw, 42px);
+    line-height: 1.15;
+  }
+
+  .section-sub {
+    margin-bottom: 24px;
+  }
+
+  .scroll-stage {
+    margin-top: 24px;
+  }
+
+  .event-card {
+    margin: 0;
+  }
+
+  .wedding-countdown {
+    margin-top: 20px;
+  }
+}/* Mobile section spacing optimization */
+
+@media (max-width: 640px) {
+  main .page {
+    min-height: auto;
+    padding: 65px 18px;
+  }
+
+  main #firstPage {
+    min-height: 100svh;
+    padding: 85px 20px 45px;
+  }
+
+  main #saveDate {
+    padding: 65px 18px;
+  }
+
+  main #festivities {
+    padding: 55px 18px;
+  }
+
+  main #story {
+    min-height: auto;
+    padding: 55px 12px 35px;
+  }
+
+  main #wedding,
+  main #location,
+  main #closing {
+    min-height: auto;
+    padding: 65px 18px;
+  }
+
+  .section-title {
+    font-size: clamp(32px, 9vw, 42px);
+    line-height: 1.15;
+  }
+
+  .section-sub {
+    margin-bottom: 24px;
+  }
+
+  .scroll-stage {
+    margin-top: 24px;
+  }
+
+  .event-card {
+    margin: 0;
+  }
+
+  .wedding-countdown {
+    margin-top: 20px;
+  }
+}
+#firstPage {
+  background:
+    linear-gradient(#fffaf2b3, #fffaf2d9),
+    url("/assets/backgrounds/hero.webp")
+    center / cover no-repeat;
+}
+/* #saveDate {
+  background:
+    linear-gradient(#fffaf2e0, #f9eeeee0),
+    url("/assets/backgrounds/mandala.webp")
+    center / cover no-repeat;
+} */
+#closing {
+  background:
+    linear-gradient(#fffaf2cc, #f4e0e0cc),
+    url("/assets/backgrounds/closing.webp")
+    center / cover no-repeat;
+}
