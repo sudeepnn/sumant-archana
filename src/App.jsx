@@ -4,6 +4,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, A11y } from "swiper/modules";
 import CountdownTimer from "./components/CountdownTimer";
+import StoryImage from "./components/StoryImage";
+
 import "swiper/css";
 import "swiper/css/pagination";
 
@@ -68,7 +70,7 @@ const photos = [
   },
   {
     src: "/assets/images/photo-5.png",
-    caption: "Our next chapter starts now",
+    caption: "Together is our favourite place to be",
   },
 ];
 
@@ -695,31 +697,19 @@ useEffect(() => {
         },
       }}
     >
-      {photos.map((photo, index) => (
-        <SwiperSlide key={photo.src}>
-          <figure className="story-polaroid">
-            <div className="story-photo">
-              <div className="story-placeholder">
-                <p>Our memory</p>
-                <span>Photo {index + 1}</span>
-              </div>
+     {photos.map((photo, index) => (
+  <SwiperSlide key={photo.src}>
+    <figure className="story-polaroid">
 
-              <img
-                src={photo.src}
-                alt={photo.caption}
-                loading="lazy"
-                onError={(event) => {
-                  event.currentTarget.style.display = "none";
-                }}
-              />
-            </div>
+      <StoryImage photo={photo} index={index} />
 
-            <figcaption className="story-caption">
-              {photo.caption}
-            </figcaption>
-          </figure>
-        </SwiperSlide>
-      ))}
+      <figcaption className="story-caption">
+        {photo.caption}
+      </figcaption>
+
+    </figure>
+  </SwiperSlide>
+))}
     </Swiper>
 
     <motion.p
