@@ -43,7 +43,7 @@ const events = [
   },
   {
     name: "Mehendi",
-    date: "18 December 2026",
+    date: "19 December 2026",
     time: "4:00 PM",
     place: "Honnekeri",
     emoji: "🌿",
