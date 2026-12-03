@@ -34,21 +34,20 @@ const wedding = {
 
 const events = [
   {
-    name: "Haldi",
-    date: "18 December 2026",
-    time: "10:00 AM",
-    place: "Honnekeri",
-    emoji: "🌼",
-    color: "from-amber-100 to-yellow-200",
-  },
-  {
     name: "Mehendi",
-    date: "19 December 2026",
+    date: "18 December 2026",
     time: "4:00 PM",
-    place: "Honnekeri",
     emoji: "🌿",
     color: "from-emerald-100 to-lime-200",
   },
+  {
+    name: "Haldi",
+    date: "19 December 2026",
+    time: "10:00 AM",
+    emoji: "🌼",
+    color: "from-amber-100 to-yellow-200",
+  },
+  
 ];
 
 const photos = [
@@ -634,12 +633,6 @@ useEffect(() => {
                     {event.time}
                   </p>
 
-                  <p>
-                    <span className="font-semibold">
-                      Place:
-                    </span>{" "}
-                    {event.place}
-                  </p>
                 </div>
 
                 <div className="mt-4 text-center text-xs text-[#987b67]">
